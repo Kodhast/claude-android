@@ -40,12 +40,19 @@ Mallen (repots skill lägger till rubriker):
 ## Föreslaget upplägg     <inom omfång> (bugg: Steg för att återskapa · Förväntat · Faktiskt)
 ## Berörda filer
 ## Testplan               <nivå: vad>
+## Kan gå sönder          <1–5 indata eller lägen som ändringen möter men som inget test ovan
+                          täcker, troligast först, med vad användaren rimligen väntar sig;
+                          varje rad får sitt test i Testplan. "Inget" bara när du letat>
 ## Verifiering            <kommandon och utfall som visar att issuet är klart>
 ## Acceptanskriterier     - [ ] …
 ## Utanför omfång         <med nummer på issuet där det hör hemma>
 ## Öppna frågor / Beslut som behövs
 ## Agent · modell · effort  - <agent> · <modell> · <effort> – <vilken del>
 ```
+
+**Kan gå sönder** skrivs med planen framför dig, inte efter koden: tomt, saknat eller okänt värde,
+gränsvärden, äldre data, dubbletter, avbrott mitt i, liten skärm. Att planen inte nämner ett läge
+betyder inte att det får gå sönder.
 
 **Agent · modell · effort är obligatoriskt** (`ai-model-choice`). Ett issue utan avsnittet är
 inte färdigt. Stort arbete → under-issues, vart och ett med egen Verifiering.
@@ -102,8 +109,10 @@ säger PR:en; CI får bekräfta.
 
 1. Repots granskare på diffen, med raderna **Titta först på** och **Kan gå sönder** (steg 5) i
    uppdraget: granskaren börjar där men läser hela diffen och säger till om risken sitter
-   någon annanstans. Blockerande fynd (❌) rättas; ett mindre (⚠️, `bör`) rättas om det är
-   litet, annars nämns det i PR:en.
+   någon annanstans. Uppdraget säger aldrig vad granskaren ska låta bli att flagga eller hur
+   allvarligt ett fynd högst får vara ("flagga inte X", "högst ⚠️", "planen valde Y") – tror du
+   att ett fynd blir fel, låt det komma och pröva det i rundan. Blockerande fynd (❌) rättas; ett
+   mindre (⚠️, `bör`) rättas om det är litet, annars nämns det i PR:en.
 2. Den inbyggda `/code-review` när diffen är större än ett par filer eller rör data, schema,
    en extern källa, en delad komponent eller hooks. Verifiera varje fynd; rätta de verkliga.
 3. Rättningar granskas igen – bara det som ändrats sedan förra rundan. Rundorna slutar när en
@@ -123,8 +132,9 @@ Kan du inte köra den är du inte klar.
     egna nyckelord, så `Stänger #N` lämnar issuet öppet. Repots PR-mall följer samma form,
   - **Titta först på:** de 1–3 ställen (fil:rad) där ett fel kostar mest – datamodell, codec,
     rules, motor, workflow, hook,
-  - **Kan gå sönder:** vad som realistiskt kan gå sönder och hur det skulle märkas, eller
-    "inget utanför diffen" när det är sant – aldrig som slentrian,
+  - **Kan gå sönder:** issuets lista med testet för varje rad, plus det som tillkommit under
+    bygget och hur det skulle märkas – eller "inget utanför diffen" när det är sant, aldrig som
+    slentrian,
   - **Verifiering** avbockad med kommandon och utfall, och vad som inte kunde köras,
   - versionen, eller "ingen höjning – ren dokument/test/CI",
   - kostnaden (Actions-minuter, byggtid, eval) när ändringen påverkar den, annars "oförändrad",

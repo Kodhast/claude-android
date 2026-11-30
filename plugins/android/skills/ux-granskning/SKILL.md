@@ -54,6 +54,10 @@ Läs det som finns. Gissa inte på ett utseende du inte sett.
 - **Bekräftelser** beskriver handlingen ("Radera resan?") och knapparna heter efter den
   ("Radera" / "Behåll"), inte "Är du säker?" med "OK" / "Avbryt".
 - **Samma sak heter samma sak** överallt. Återkommande texter står en gång i `strings.xml`.
+- **En handling behåller sitt namn genom flödet:** knappen "Arkivera" ger snackbaren "Arkiverad",
+  inte "Dold" eller "Klart".
+- **Fel ber inte om ursäkt och är aldrig vaga** ("Tyvärr …", "Något gick fel") – de säger vad som
+  hände och vad användaren gör nu.
 - **Statusord** säger vad som ändrats, inte bara att något ändrats: "14 → 20 st" i stället för
   "ändrad".
 - Kort och vardagligt, utan tekniska ord. Belopp, procent och datum i svenskt format.
