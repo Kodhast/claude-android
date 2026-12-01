@@ -74,10 +74,10 @@ export function subcommands(command) {
   }).filter((w) => w.length);
 }
 
-const WRAPPERS = new Set(['env', 'command', 'time', 'nohup', 'exec']);
+const WRAPPERS = new Set(['env', 'command', 'time', 'nohup', 'exec', 'sudo']);
 
 /** Delkommandots ord utan `NAMN=värde`-prefix och omslag som `env`, `command`, `time`. */
-function stripPrefix(w) {
+export function stripPrefix(w) {
   let i = 0;
   while (i < w.length) {
     if (/^[A-Za-z_][A-Za-z0-9_]*=/.test(w[i])) {

@@ -121,7 +121,16 @@ kontrollerna köras om, med filerna som krockar när mergen ger konflikt (`git m
 skrivs). Hooken mergar aldrig själv. Push till basen, taggar och raderingar rörs inte; går
 hämtningen inte blir det en varning i stället för en spärr. Regeln står i skill `arbetsflode` steg 3.
 
-Varje besked från hookarna (en regel 4-träff, en Stop-blockering per repo, ett ktlint-brott, en push-spärr eller hämtningsvarning,
+`hooks/skrivvakt.mjs` (#107) frågar innan ett Bash-kommando skriver till skarp drift, i alla repon:
+`tools/db/import.mjs` och `migrate.mjs` utan `--dry-run` (Firestore), `gh workflow run`, `gh run rerun`
+och `gh api …/dispatches`, och `wrangler` med `deploy`, `versions deploy`, `rollback`, `triggers deploy`,
+`pages deploy`, `secret put/delete/bulk`, en radering eller `--remote`. Hooken läser igenom `cd`,
+`env`/`time`/`timeout`/`sudo`, `npx`/`npm exec`, `bash -c` och `npm run <skript>`. Läsning, `--dry-run`
+och `--local` frågar inte. Ett kommando i en variabel eller i en egen skriptfil syns inte: hooken är ett
+skyddsnät, regeln "skriv bara när någon bett om just den ändringen" i repons CLAUDE.md gäller fortfarande.
+Husjakts egen vakt gäller bredvid.
+
+Varje besked från hookarna (en regel 4-träff, en Stop-blockering per repo, ett ktlint-brott, en push-spärr eller hämtningsvarning, en skrivvaktsfråga,
 en påminnelse, ett fynd i självkontrollen eller självkontrollens ok-rad) skriver en rad till
 beskedloggen: tid, hook, regel och repo, tabbseparerade. Filinnehåll och kod skrivs aldrig, och en
 logg som inte går att skriva stoppar aldrig hooken. Var loggen ligger: `$CLAUDE_HOOKS_LOG` om den är
