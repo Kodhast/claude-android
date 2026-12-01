@@ -3,6 +3,7 @@
 // ändring först när versionen ändras, så en glömd höjning gör att ingen tråd ser den.
 // Körs i CI: node scripts/check-version.mjs origin/<bas>
 import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 
 const PLUGIN_DIR = 'plugins/android/';
 const MANIFEST = 'plugins/android/.claude-plugin/plugin.json';
@@ -27,7 +28,7 @@ export function versionProblem(changedFiles, baseVersion, headVersion) {
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const base = process.argv[2] ?? 'origin/main';
   const mergeBase = git('merge-base', base, 'HEAD').trim();
   const changed = git('diff', '--name-only', mergeBase, 'HEAD').split('\n').filter(Boolean);
