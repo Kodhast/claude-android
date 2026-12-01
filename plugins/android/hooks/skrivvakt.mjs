@@ -13,7 +13,7 @@
 // eller i en egen skriptfil syns inte – hooken är ett skyddsnät, inte en spärr. Husjakts egen vakt
 // (`.claude/hooks/vakt.mjs`) gäller bredvid.
 
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { subcommands, stripPrefix } from './bas-fore-push.mjs';
@@ -119,7 +119,7 @@ export function bedom(command, cwd = process.cwd(), depth = 0) {
       dir = path.resolve(dir, (w[1] ?? '~').replace(/^~(?=\/|$)/, process.env.HOME ?? '~'));
       continue;
     }
-    const skal = bedomDel(raw, existsSync(dir) ? dir : cwd, depth);
+    const skal = bedomDel(raw, dir, depth);
     if (skal) return skal;
   }
   return null;
