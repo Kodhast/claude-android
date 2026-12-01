@@ -1,6 +1,6 @@
 ---
 name: ai-model-choice
-description: "Modellval för Claude i alla Mats projekt (Android-repona, android-ui, Husjakt, VeckansMat) – modellen väljs per tråd och uppgift, Opus 5.5 som förval, Fable 5.2 bara när uppgiften kräver det och då med Medium/High effort, och vilken modell som helst får skapa en PR. Ladda när arbete planeras, när modell eller effort väljs för sessionen, en agent eller ett issues Agent · modell · effort, och före en dyr uppgift (stor refaktorering, flera agenter, lång session). Trigger-ord: modell, modellval, effort, Opus, Fable, Sonnet, Haiku, /model, dyrt, kostnad, tokens, Agent · modell · effort."
+description: "Modellval för Claude i alla Mats projekt (Android-repona, android-ui, Husjakt, VeckansMat) – modellen väljs per tråd och uppgift, lagom modell och effort per tråd och steg (Haiku för enkla saker, Sonnet för mekaniskt arbete, Opus 5.5 för design, mockup och större flyttar, Fable 5.2 bara när uppgiften kräver det och då med Medium/High effort), och vilken modell som helst får skapa en PR. Ladda när arbete planeras, när modell eller effort väljs för sessionen, en agent eller ett issues Agent · modell · effort, och före en dyr uppgift (stor refaktorering, flera agenter, lång session). Trigger-ord: modell, modellval, effort, Opus, Fable, Sonnet, Haiku, /model, dyrt, kostnad, tokens, Agent · modell · effort."
 ---
 
 # Modellval för Claude (läge november 2026)
@@ -10,11 +10,17 @@ agenter som anger modell (issuets **Agent · modell · effort**, agenternas `mod
 
 ## Regeln
 
+- **Lagom modell och effort per tråd och steg** (Mats 2026-12-01, påpekat flera gånger): aldrig
+  kraftigare än jobbet kräver. **Haiku** för enkla saker, **Sonnet** för mekaniskt arbete,
+  **Opus** för design, mockup, nya komponenter och större flyttar, **Fable** bara när uppgiften
+  kräver det. Ett mekaniskt steg läggs på en Sonnet- eller Haiku-agent eller en egen Sonnet-tråd,
+  också när huvudtråden går på Opus.
 - **Modellen väljs per tråd och uppgift** efter tabellen nedan. **Vilken modell som helst får
   skapa en PR** (Mats 2026-11-23): en PR granskas på sitt innehåll, inte på vilken modell som
   skrev den, och ingen kontroll i efterhand jämför commits med modellen.
-- **Förval: Opus 5.5** (`claude-opus-5-5`) – vardagskod, enskilda issues, tester, granskning och
-  rutinändringar, när inget i tabellen talar för en annan modell.
+- **Förval: Opus 5.5** (`claude-opus-5-5`) – kod, issues, tester och granskning som inte är
+  mekaniska, när inget i tabellen talar för en annan modell. Är jobbet mekaniskt eller enkelt är
+  förvalet fel: ta Sonnet eller Haiku.
 - **Fable 5.2** (`claude-fable-5-2`) **är ok när det behövs, men används försiktigt för kostnadens
   skull.** Bara när uppgiften motiverar det:
   - arkitektur- eller datamodelldesign (flera lager, migrering, backup-kedjan, rules)
@@ -25,10 +31,13 @@ agenter som anger modell (issuets **Agent · modell · effort**, agenternas `mod
 
 | Uppgift | Modell |
 |---|---|
-| Uppslag och läsning – loggar, data, sökningar | Haiku |
-| Små avgränsade ändringar – en fil, en komponent, ett test | Sonnet |
-| Förval: kod, issues, flera lager, datamodell, migrering, granskning | Opus 5.5 |
+| Enkla saker: uppslag och läsning (loggar, data, sökningar), enkla rättelser av text eller dokument | Haiku (`claude-haiku-5-5`) |
+| Mekaniskt arbete: versionshöjningar, byte till ny biblioteksversion, små rättelser, releaser, en fil, en komponent enligt mönstret, ett test | Sonnet (`claude-sonnet-5-5`) |
+| Design, mockup, nya komponenter, större flyttar, flera lager, datamodell, migrering, granskning | Opus 5.5 |
 | Väldigt komplexa issues, svår arkitektur, knepiga integrationer, buggar Opus inte klarat | Fable 5.2 · medium/high |
+
+**Effort** följer samma tanke: låg eller standard för mekaniskt arbete, medium eller high bara när
+uppgiften kräver tänkande. Räcker Sonnet med standard, välj inte högre.
 
 **Agenter** anger alltid en egen `model` efter jobbet, aldrig `inherit` (Mats 2026-11-10: en
 granskare ska köra lämplig modell för jobbet, precis som en tråd). Granskare: `opus`.
@@ -52,8 +61,11 @@ Bara i molnsessioner; lokalt gäller regeln ovan.
 Den som startar en tråd – koordinatorn eller Mats – väljer modell efter tabellen ovan utifrån
 trådens **hela** uppgift, inte dess första steg.
 
-- **Flera repon, flera lager eller en lång kedja av PR:er → Opus 5.5.** Sonnet är för agenter och
-  enfilsändringar, inte för hela trådar.
+- **Design, flera lager eller en större flytt → Opus 5.5.**
+- **Mekaniskt arbete → Sonnet, också som hel tråd** (Mats 2026-12-01): versionshöjningar, byte
+  till ny biblioteksversion, små rättelser och releaser, även i flera repon, när varje repo är
+  samma mekaniska steg. Kräver kedjan omdöme per repo (som flytten i v47 nedan) → Opus.
+- **Enkla uppslag → Haiku**, helst i en agent.
 - **Läsning, utredning och att skriva ett issue → Opus 5.5** (eller Haiku i en agent), aldrig Fable.
 - **En Fable-tråd lämnar över** när beslutet som motiverade Fable är taget – planen eller designen
   klar. Samordning efteråt (skriva in ok, beställa trådar, följa upp) går i en Opus-tråd.
@@ -81,7 +93,7 @@ fortsatte samordna på Fable och en flytt i sex repon på Sonnet som missade en 
 | Fable 5.2 | $8 / $40 | $0,20 |
 | Fable 5.2 fast mode | $16 / $80 | – |
 
-Modell-ID: `claude-opus-5-5`, `claude-fable-5-2`.
+Modell-ID: `claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-fable-5-2`.
 
 ## Håll aktuellt
 
