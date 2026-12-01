@@ -50,8 +50,10 @@ Skillsen anropas som `android:<namn>`.
 | `r8-analyzer` | *Googles.* Keep-regler och R8. |
 | `anr-audit-and-fix` | *Googles.* ANR-risker och stackdumpar. |
 | `play-policy-insights` | *Googles.* Play-policyn inför publicering. Har Python-skript (se nedan). |
+| `wrangler` | *Cloudflares.* Wrangler-kommandon i webbapparna (Husjakt, VeckansMat, hemsida): lokalt, D1, R2, deploy. |
+| `workers-best-practices` | *Cloudflares.* Skriva och granska Workers-kod. |
 
-Googles skills är oförändrade kopior med källa och licens i sina `SOURCE.md`.
+Googles och Cloudflares skills är oförändrade kopior med källa och licens i sina `SOURCE.md`.
 `android-dev` → **Specialskills (Googles)** visar vilken som gäller vilken fråga.
 `play-policy-insights` har Python-skript som modellen kör när skillen används, aldrig från en hook.
 De läser appens källkod, skriver bara under `.scratch/` i arbetskatalogen och hämtar appens
