@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -25,3 +27,8 @@ jobs:
         run: node --test scripts/test/*.test.mjs plugins/android/hooks/test/*.test.mjs plugins/android/checks/test/*.test.mjs
       - name: Skalskript
         run: bash -n scripts/android-sdk.sh
+      - name: Pluginens och marknadsplatsens manifest
+        run: npx -y @anthropic-ai/claude-code@2.1.333 plugin validate .
+      - name: Versionen höjd när pluginen ändrats
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-version.mjs origin/${{ github.base_ref }}
