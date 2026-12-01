@@ -10,6 +10,11 @@ de krockar gäller repots CLAUDE.md.
 Vilka konton, tjänster, nycklar, Claude-miljöer och gratiskvoter alla repona hänger på står
 i [DRIFT.md](DRIFT.md).
 
+Varje PR som ändrar pluginen höjer `version` i `plugins/android/.claude-plugin/plugin.json` – trådarna
+får en ändring först när versionen ändras. CI (`test.yml`) kör testerna, validerar plugin- och
+marknadsplatsmanifesten (`claude plugin validate .`) och fäller en PR som ändrat pluginen utan
+höjd version (`scripts/check-version.mjs`).
+
 ## Skills
 
 Skillsen anropas som `android:<namn>`.
