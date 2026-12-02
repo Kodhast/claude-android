@@ -28,7 +28,7 @@ repots regel 4. De upprepas inte här.
 
 | ID | Regel | Android | Webb | Kontroll |
 |---|---|---|---|---|
-| D-1 | **Avstånd betyder något.** Inuti en grupp eller ett kort `s`–`m` (8–12), mellan kort `l` (16), mellan sektioner `xl` (24), sidmarginal `l`. Avståndet inom en grupp är alltid mindre än mellan grupper. | `Spacing` | `--kh-space-*` | Skalan tvingas redan (`ui-forbidden.txt`, tokens). Nivån: ramarna bär den; annars granskning |
+| D-1 | **Avstånd betyder något.** Inuti en grupp eller ett kort `s`–`m` (8–12), mellan kort `l` (16), mellan sektioner `xl` (24), sidmarginal `l`. Avståndet inom en grupp är alltid mindre än mellan grupper. Kort med rader har kortets vanliga luft (12) runt raderna, och radens hörn delar centrum med kortets: kortets radie minus luften (22 − 12 = 10); ingen app överstyr kortets luft (Mats 2026-12-02, android-ui #145). | `Spacing`, `AppCard` (`InsideCard`), `SettingsGroup` | `--kh-space-*`, `kh-cards`, `kh-card` | Skalan tvingas redan (`ui-forbidden.txt`, tokens). Nivån: ramarna bär den; annars granskning |
 | D-2 | **Luft grupperar, inte linjer.** Avdelare bara mellan rader i en lista, inte mellan kort eller sektioner. Ingen ram runt något som redan är grupperat av luft. | `AppDivider` | `kh-divider` | Granskning |
 | D-3 | **En primär handling per vy.** Högst en fylld knapp synlig. En FAB är vyns primära handling, så med FAB finns ingen annan fylld knapp. Övriga är sekundära (tonade), kontur eller text. En destruktiv handling är aldrig vyns primära; den bekräftas i en dialog där den får vara det. | `ButtonVariant` (standard blir `Secondary`, android-ui major) | `kh-button` | **Prov** (steg 4), annars granskning |
 | D-4 | **En fokuspunkt.** Det blicken fastnar på först är det användaren kom för. Kisa på vyn (eller titta på en tumnagel): bara en sak ska sticka ut. Bara en sak per vy har både störst storlek och starkast färg. Appens starkaste färg (accent, röd) används bara på vyns primära handling, inte på status, etiketter eller navigering (som tillbakaknappen). | – | – | Mockup och granskning |
@@ -45,6 +45,7 @@ repots regel 4. De upprepas inte här.
 |---|---|---|
 | Två fyllda knappar "Spara" och "Spara och lägg till ny" | "Spara" fylld, den andra text | D-3 |
 | Kort med 12 dp mellan sig och 16 dp inuti | 16 mellan korten, 12 inuti | D-1 |
+| Rader i ett kort med luft 4 och radhörn 18 | Kortets luft 12 och radhörn 10, samma luft runt hela hörnet | D-1 |
 | Sju chips för typ i rad | De fyra vanligaste och "Fler typer" | D-6 |
 | Fyra bevakningstider i ett segment där etiketterna kapas ("3…") | Kortare etiketter ("14 d") eller rullgardin | D-6 |
 | Visningsetikett och plusknapp i samma röda färg | Etiketten tonad; rött bara på plusknappen | D-4 |
