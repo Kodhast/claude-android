@@ -1,6 +1,6 @@
 ---
 name: arbetsregler
-description: "Mats gemensamma arbetsregler för alla projekt (Android-repona, android-ui, Husjakt, VeckansMat) – när en plan i ett issue och hans ok krävs före kod, när en tråd mergar själv, instabila tester, ärliga svar, modell efter jobbet, tider i svensk tid, tokentak, byte till ny tråd, agenter och direktlänkar till sidan Mats ska göra något på. Ladda innan arbete påbörjas eller planeras, innan en PR skapas eller mergas, och när det är oklart om något kräver ett ok. Trigger-ord: fråga, bekräfta, driva igenom, en PR i taget, svenska, tid, klockslag, UTC, tokentak, pausa, ny tråd, lång tråd, överlämning, kontext, agenter, parallellt, plan, issue, godkänd, plan-godkänd, kör, ok, liten ändring, merga, PR, får jag, vänta på ok, ärliga svar, modell, agent, instabilt test, flaky, omkörning, rött CI, länk, instruktion, Cloudflare, inställning."
+description: "Mats gemensamma arbetsregler för alla projekt (Android-repona, android-ui, Husjakt, VeckansMat) – när en plan i ett issue och hans ok krävs före kod, när en tråd mergar själv, instabila tester, ärliga svar, modell efter jobbet, tider i svensk tid, tokentak, byte till ny tråd, agenter, direktlänkar till sidan Mats ska göra något på och att pausa när GitHub krånglar. Ladda innan arbete påbörjas eller planeras, innan en PR skapas eller mergas, och när det är oklart om något kräver ett ok. Trigger-ord: fråga, bekräfta, driva igenom, en PR i taget, svenska, tid, klockslag, UTC, tokentak, pausa, ny tråd, lång tråd, överlämning, kontext, agenter, parallellt, plan, issue, godkänd, plan-godkänd, kör, ok, liten ändring, merga, PR, får jag, vänta på ok, ärliga svar, modell, agent, instabilt test, flaky, omkörning, rött CI, länk, instruktion, Cloudflare, inställning, GitHub krånglar, queued, fastnar, API-fel, nätverksfel, rate limit, GitHub nere, statuskoll."
 ---
 
 # Gemensamma arbetsregler (alla Mats projekt)
@@ -73,6 +73,31 @@ sökväg i menyerna att klicka sig fram efter.
   okänt, länka `https://dash.cloudflare.com/?to=/:account/…`, som väljer kontot åt Mats.
 - Menyvägen står kvar efter länken, så att steget går att följa om sidan flyttat.
 - Kunde du inte kontrollera att länken leder rätt, säg det.
+
+## GitHub krånglar: pausa (Mats 2026-12-02)
+
+När GitHub självt inte svarar eller inte kör, försöker tråden inte igen. Den säger till och väntar.
+
+- **En körnings status kollas högst två gånger.** Bevakningen sköts av `subscribe_pr_activity`,
+  där händelserna väcker tråden. En egen statuskoll – `send_later`, en check-in eller ett nytt
+  anrop i samma tur – görs högst två gånger för samma körning, och den andra tidigast 15 minuter
+  efter push: en normal kö i Actions tar några minuter. Ingen `sleep`-slinga, ingen polling.
+- **Fast i `queued`**, `startup_failure` eller ingen körning alls efter push, vid andra kollen → pausa.
+- **API- eller nätverksfel mot GitHub** (5xx, timeout, avbruten anslutning, 429 eller 403 som säger
+  rate limit, `gh api` som inte svarar) → pausa direkt. Inget nytt försök, ingen omkörning,
+  ingen tom commit.
+- **Pausa** betyder: checklistan visar vad som väntar, ett kort svar till Mats börjar med vad som
+  står still, länkar körningen (`…/actions/runs/<id>`) eller säger vilket anrop som föll, och
+  säger vad han gör för att det ska gå vidare ("skriv kör igen"). Sedan avslutas turen, utan ny
+  `send_later` för samma sak. Arbete som inte beror på GitHub får göras klart först. Det är ett
+  besked, ingen fråga om lov – "Driv igenom utan bekräftelsefrågor" gäller som vanligt.
+- **Gäller också schemalagda uppgifter:** de skriver vad som stod still och försöker inte igen.
+- **Undantag:**
+  - `git push` vid nätverksfel följer miljöns omförsök (upp till fyra, med paus emellan) – ett
+    anrop, ingen statuskoll. Faller det fjärde, pausa.
+  - Rött jobb är rött CI, inget krångel: skill `arbetsflode` → Bevaka till merge.
+  - 401, 404 och 403 utan rate limit betyder behörighet eller fel adress: säg det med en
+    direktlänk (ovan).
 
 ## Modell efter jobbet (Mats 2026-11-10)
 
