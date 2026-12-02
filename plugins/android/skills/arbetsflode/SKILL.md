@@ -145,6 +145,8 @@ Kan du inte köra den är du inte klar.
 ### 6. Bevaka till merge
 
 - **Prenumerera direkt** (`subscribe_pr_activity`) utan att fråga.
+- **GitHub krånglar** (körningen fast i `queued`, API- eller nätverksfel): högst två egna
+  statuskollar, sedan pausa och säga till Mats – skill `arbetsregler` → GitHub krånglar: pausa.
 - **Går den att merga?** Efter varje push, vid varje PR-händelse och alltid före merge: hämta
   PR:en (`pull_request_read`, `get`) och läs `mergeable_state`. `dirty` → lös konflikten.
   `unknown` → hämta igen. En PR med konflikt får inget nytt CI-utfall – grönt från förut betyder
@@ -173,5 +175,7 @@ Kan du inte köra den är du inte klar.
 - Bugfix utan test som föll först.
 - Ett rött test borttaget, hoppat, försvagat eller omkört för att bli grönt.
 - Flera pushar för att se CI; merga utan att ha läst `mergeable_state`.
+- Kolla en körnings status mer än två gånger, eller försöka igen efter ett API- eller nätverksfel
+  mot GitHub.
 - Pusha utan att först ha mergat in senaste `origin/<bas>` och kört kontrollerna på resultatet.
 - En agent med annan modell eller effort än issuet anger, utan skäl i PR:en.

@@ -37,6 +37,7 @@ jobbens namn och avsnittet **Felklasser** med repots egna felsorter. Det generel
    | Dokumentkontroll | vilken tabellrad, länk eller vilket skill-/agentnamn som inte stämmer |
    | Instrumenttest | testklass och assertion; emulatorproblem (start, timeout) eller verkligt fel |
    | Release-bygge (R8) | vilken klass som saknas eller strippats, vilket beroende; vilken keep-regel som behövs |
+   | GitHub krånglar: körningen startade aldrig (`queued`, `startup_failure`) eller API-anropet för loggarna föll (5xx, timeout, 429 eller 403 för rate limit) | rapportera "GitHub krånglar" med länken till körningen och felet, och försök inte igen (skill `android:arbetsregler` → GitHub krånglar: pausa) |
    | Beroende, token eller nätverk vid installation | exakt vilket steg och vilken värd; 401 mot GitHub Packages = `GPR_TOKEN` (skill `android:android-gradle-logic`) |
 5. **PR:ens eller basgrenens fel?** Kontrollera om samma jobb är rött på senaste `master`
    (`actions_list` filtrerat på branch). Rött där också → inte PR:ens.
