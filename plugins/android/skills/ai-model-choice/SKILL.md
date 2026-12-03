@@ -1,6 +1,6 @@
 ---
 name: ai-model-choice
-description: "Modellval för Claude i alla Mats projekt (Android-repona, android-ui, Husjakt, VeckansMat) – modellen väljs per tråd och uppgift, lagom modell och effort per tråd och steg (Haiku för enkla saker, Sonnet för mekaniskt arbete, Opus 5.5 för design, mockup och större flyttar, Fable 5.2 bara när uppgiften kräver det och då med Medium/High effort), och vilken modell som helst får skapa en PR. Ladda när arbete planeras, när modell eller effort väljs för sessionen, en agent eller ett issues Agent · modell · effort, och före en dyr uppgift (stor refaktorering, flera agenter, lång session). Trigger-ord: modell, modellval, effort, Opus, Fable, Sonnet, Haiku, /model, dyrt, kostnad, tokens, Agent · modell · effort."
+description: "Modellval för Claude i alla Mats projekt (Android-repona, android-ui, Husjakt, VeckansMat) – modellen väljs per tråd och uppgift, lagom modell och effort per tråd och steg (Haiku för enkla saker, Sonnet för mekaniskt arbete, Opus 5.5 för design, mockup och större flyttar, Fable 5.2 bara som konsultuppdrag – analys eller svår uppgift, aldrig samordning – och då med Medium/High effort), och vilken modell som helst får skapa en PR. Ladda när arbete planeras, när modell eller effort väljs för sessionen, en agent eller ett issues Agent · modell · effort, och före en dyr uppgift (stor refaktorering, flera agenter, lång session). Trigger-ord: modell, modellval, effort, Opus, Fable, Sonnet, Haiku, /model, dyrt, kostnad, tokens, Agent · modell · effort."
 ---
 
 # Modellval för Claude (läge november 2026)
@@ -28,13 +28,20 @@ agenter som anger modell (issuets **Agent · modell · effort**, agenternas `mod
   - långa agentuppgifter i många steg, eller buggar som Opus 5.5 redan misslyckats med
 - **Fable 5.1 används inte längre.** Fable 5.2 är billigare per token, snabbare och starkare.
 - **Planera med Fable, genomför med Opus** när det går.
+- **Fable koordinerar aldrig** (Mats 2026-12-03, alla projekt): Fable 5.2 tar bara
+  konsultuppdrag – en analys eller en svår uppgift med tydligt slut – och lämnar sedan tillbaka.
+  Koordinatorn, en tråd som driver ett issue till merge, samordning mellan trådar, att skriva in
+  ok, beställa trådar, bevaka PR:er och merga går alltid på Opus 5.5 (eller billigare). Behövs
+  Fable mitt i ett genomförande: starta en agent med `model: fable` för just den delen, eller en
+  egen kort tråd, och fortsätt själv på Opus. En tråd som märker att den går på Fable utan att
+  uppdraget är ett konsultuppdrag säger det till Mats och föreslår byte till Opus.
 
 | Uppgift | Modell |
 |---|---|
 | Enkla saker: uppslag och läsning (loggar, data, sökningar), enkla rättelser av text eller dokument | Haiku (`claude-haiku-5-5`) |
 | Mekaniskt arbete: versionshöjningar, byte till ny biblioteksversion, små rättelser, releaser, en fil, en komponent enligt mönstret, ett test | Sonnet (`claude-sonnet-5-5`) |
 | Design, mockup, nya komponenter, större flyttar, flera lager, datamodell, migrering, granskning | Opus 5.5 |
-| Väldigt komplexa issues, svår arkitektur, knepiga integrationer, buggar Opus inte klarat | Fable 5.2 · medium/high |
+| Konsultuppdrag: svår analys, svår arkitektur, knepiga integrationer, buggar Opus inte klarat – aldrig samordning | Fable 5.2 · medium/high |
 
 **Effort** följer samma tanke: låg eller standard för mekaniskt arbete, medium eller high bara när
 uppgiften kräver tänkande. Räcker Sonnet med standard, välj inte högre.
@@ -69,6 +76,10 @@ trådens **hela** uppgift, inte dess första steg.
 - **Läsning, utredning och att skriva ett issue → Opus 5.5** (eller Haiku i en agent), aldrig Fable.
 - **En Fable-tråd lämnar över** när beslutet som motiverade Fable är taget – planen eller designen
   klar. Samordning efteråt (skriva in ok, beställa trådar, följa upp) går i en Opus-tråd.
+- **Koordinatorn och en tråd som ska genomföra ett issue startas aldrig på Fable**, inte heller
+  när Mats skrivit "med fable" om förfiningen: förfiningen är konsultuppdraget, genomförandet
+  startas på Opus. Skäl: 2026-12-02–03 körde tråden "Bygg stöd för flytten till Avanza" vidare
+  på Fable från förfiningen genom fyra PR:er med samordning och bevakning.
 
 Skäl: veckomätning v47 (claude-android #88) hittade en läsuppgift på Fable, en designtråd som
 fortsatte samordna på Fable och en flytt i sex repon på Sonnet som missade en versionshöjning.
