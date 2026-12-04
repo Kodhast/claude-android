@@ -108,6 +108,10 @@ Granskare kör Opus 5.5. Detsamma gäller de inbyggda agenttyperna (`Explore`, `
 `general-purpose`), som saknar egen modell: ange `model` när de startas (skill
 `ai-model-choice` → Agenter).
 
+Veckotaket (Mats 2026-12-04): koordinatorn kör Opus 5.5; trådar för rutinjobb, uppslag, mätningar,
+städning av issues och små mekaniska ändringar startar på Sonnet 5.5; kod, design och planer på
+Opus 5.5; Fable 5.2 bara när Mats själv ber om det (`ai-model-choice` → Regeln).
+
 ## Tider i svensk tid (Mats 2026-11-10)
 
 Tider till Mats skrivs i svensk tid (`Europe/Stockholm`): CEST är UTC+2, CET UTC+1. GitHub,
