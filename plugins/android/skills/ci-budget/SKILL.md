@@ -53,6 +53,11 @@ mätta siffror och avsnittet **Felklasser** som agenten `android:ci-doktor` läs
 - Gemensamma steg i composite actions (t.ex. `.github/actions/setup-android`) – en ändring, alla
   flöden. `setup-android` provar `GPR_TOKEN` mot android-ui först och stoppar på en sekund om den
   saknas eller är fel (skill `android:android-gradle-logic`).
+- **Dependabot-PR:er får inte repots Actions-secrets.** Varje secret ett PR-jobb behöver
+  (`GPR_TOKEN` för android-ui) måste också finnas som Dependabot-secret, annars faller jobbet på
+  401 i varje Dependabot-PR (november 2026: 18 röda körningar i ReseApoteket och Dagboken).
+  Hoppa inte över jobbet för Dependabot: en höjning av `firebase-tools` i `tools/db` ska köra
+  emulatortesterna.
 - Varje jobb debiteras uppåt till hel minut – slå ihop korta steg i ett jobb hellre än att lägga
   till jobb.
 

@@ -40,7 +40,7 @@ Skillsen anropas som `android:<namn>`.
 | `ai-model-choice` | Modellval för sessioner, agenter och issues i alla Mats projekt: lagom modell och effort per tråd och steg: Haiku för enkla saker, Sonnet för mekaniskt arbete, Opus 5.5 för design, mockup och större flyttar, Fable 5.2 bara när Mats själv ber om det (konsultuppdrag, aldrig koordinering) med medium/high effort; veckotaket: koordinator Opus 5.5, rutinjobb Sonnet 5.5; vilken modell som helst får skapa en PR. Enda källan – repons CLAUDE.md länkar hit. |
 | `release` | Versionshöjningen i funktions-PR:en och releasen via `workflow_dispatch`, utan fråga om versionsnumret. |
 | `testing-strategy` | Regel 2 generellt: tester på varje berörd nivå, flaky är en bugg, skärmdumpar, mönster och fallgropar. Repots `testing-strategy` har nivåtabellen, hjälparna och kommandona. |
-| `ci-budget` | Regel 5 generellt: ~8 minuter per PR, `changes` + `ci-ok`, emulatorn bara när koden rörs, lint och R8 utanför PR-flödet. Repots `ci-budget` har tabellen över vad som körs när. |
+| `ci-budget` | Regel 5 generellt: ~8 minuter per PR, `changes` + `ci-ok`, emulatorn bara när koden rörs, lint och R8 utanför PR-flödet, PR-jobbens secrets också som Dependabot-secrets. Repots `ci-budget` har tabellen över vad som körs när. |
 | `navigation-3` | *Googles.* Navigation 3: djuplänkar, flera stackar, scener. |
 | `android-intent-security` | *Googles.* Exporterade komponenter och Intents. |
 | `firebase-security-rules-auditor` | *Googles.* Granska `firestore.rules`. |
