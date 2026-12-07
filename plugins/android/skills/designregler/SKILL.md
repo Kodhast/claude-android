@@ -1,6 +1,6 @@
 ---
 name: designregler
-description: "Kompositionsreglerna för alla Mats appar, Android och webb (ReseApoteket, Dagboken, Fonder, android-ui, Husjakt, VeckansMat, web-ui): luft som grupperar, en primär handling per vy, en fokuspunkt, hierarki, få val, förval och huvudknappen vid tummen – numrerade D-1 till D-10 med källa och kontroll. Enda källan; mockup, ux-granskning och granskarna hänvisar hit. Ladda när en vy, skärm, mockup eller komponent skapas, ändras eller granskas. Trigger-ord: design, layout, luft, avstånd, spacing, whitespace, primär knapp, huvudknapp, FAB, fokus, blickfång, hierarki, betoning, för många val, alternativ, meny, chips, segment, förval, Hicks lag, närhet, Gestalt, Refactoring UI, Nielsen, Material 3."
+description: "Kompositionsreglerna D-1 till D-10 för alla Mats appar, Android och webb: luft som grupperar, en primär handling och en fokuspunkt per vy, hierarki, få val, förval och huvudknappen vid tummen. Enda källan; mockup, ux-granskning och granskarna hänvisar hit. Ladda när en vy, skärm, mockup eller komponent skapas, ändras eller granskas. Trigger-ord: layout, luft, spacing, FAB, blickfång, chips, Hicks lag, Gestalt."
 ---
 
 # Designregler (komposition)
