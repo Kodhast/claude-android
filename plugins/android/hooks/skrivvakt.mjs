@@ -4,7 +4,9 @@
 // Mats får se, i stället för något som bara vilar på att modellen läst den.
 //
 //   tools/db/import.mjs | migrate.mjs utan --dry-run        Firestore (ReseApoteket, Dagboken)
-//   gh workflow run, gh run rerun, gh api …/dispatches      startar ett workflow (release, rules, driftsättning)
+//   gh workflow run, gh run rerun, gh api …/dispatches      startar ett workflow (rules, backup, driftsättning)
+//     – utom RELEASE_WORKFLOWS: en APK-release eller paketpublicering rör ingen skarp data och körs bara
+//       när Mats bett om release (skill release); den frågar inte (Mats 2026-12-07)
 //   wrangler deploy | versions deploy | rollback | triggers deploy | pages deploy | secret put/delete/bulk
 //   | delete | d1/r2/kv/pages … delete, eller --remote      Cloudflare (VeckansMat, hemsida, Husjakt)
 //
@@ -33,6 +35,25 @@ const WRANGLER_WRITES = [
 // Flaggor som tar ett värde, så att värdet inte läses som underkommando.
 const WRANGLER_VALUE_FLAGS = new Set(['--env', '-e', '--config', '-c', '--cwd', '--env-file']);
 const GH_VALUE_FLAGS = new Set(['-R', '--repo', '--hostname']);
+// Workflows som startas utan fråga, per repo (gemener). VeckansMats release.yml driftsätter skarpt och
+// står därför inte här; rules.yml och backup.yml frågar också.
+const RELEASE_WORKFLOWS = {
+  dagboken: ['release.yml'],
+  reseapoteket: ['release.yml'],
+  fonder: ['release.yml', 'release-debug.yml'],
+  'android-ui': ['publish.yml'],
+};
+
+/** Repots namn ur `-R owner/repo`, en API-sökväg `repos/owner/repo/…` eller katalogen. */
+function ghRepo(words, dir) {
+  const i = words.findIndex((a) => a === '-R' || a === '--repo');
+  if (i >= 0 && words[i + 1]) return words[i + 1].split('/').pop().toLowerCase();
+  const api = words.map((a) => /^\/?repos\/[^/]+\/([^/]+)\//.exec(a)).find(Boolean);
+  if (api) return api[1].toLowerCase();
+  return path.resolve(dir).split(path.sep).map((d) => d.toLowerCase()).find((d) => d in RELEASE_WORKFLOWS) ?? null;
+}
+
+const releaseWorkflow = (repo, file) => Boolean(repo && RELEASE_WORKFLOWS[repo]?.includes(path.basename(file ?? '')));
 
 const startsWith = (words, prefix) => prefix.every((p, i) => words[i] === p);
 const base = (word) => path.basename(word ?? '');
@@ -92,10 +113,16 @@ function bedomDel(words, dir, depth) {
   }
   if (prog === 'gh') {
     const args = positional(w.slice(1), GH_VALUE_FLAGS);
-    if (startsWith(args, ['workflow', 'run']) || startsWith(args, ['run', 'rerun'])) {
-      return 'Startar ett workflow (release, rules-deploy eller driftsättning). Bara när någon bett om just det.';
+    const repo = ghRepo(w, dir);
+    if (startsWith(args, ['workflow', 'run']) && !releaseWorkflow(repo, args[2])) {
+      return 'Startar ett workflow (rules-deploy, backup eller driftsättning). Bara när någon bett om just det.';
     }
-    if (args[0] === 'api' && w.some((a) => /\/dispatches$/.test(a))) {
+    if (startsWith(args, ['run', 'rerun'])) {
+      return 'Kör om ett workflow. Bara när någon bett om just det.';
+    }
+    const dispatch = w.map((a) => /\/workflows\/([^/]+)\/dispatches$/.exec(a)).find(Boolean)
+      ?? (w.some((a) => /\/dispatches$/.test(a)) ? [null, null] : null);
+    if (args[0] === 'api' && dispatch && !releaseWorkflow(repo, dispatch[1])) {
       return 'Startar ett workflow via API:t. Bara när någon bett om just det.';
     }
   }

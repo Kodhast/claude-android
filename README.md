@@ -123,7 +123,8 @@ hämtningen inte blir det en varning i stället för en spärr. Regeln står i s
 
 `hooks/skrivvakt.mjs` (#107) frågar innan ett Bash-kommando skriver till skarp drift, i alla repon:
 `tools/db/import.mjs` och `migrate.mjs` utan `--dry-run` (Firestore), `gh workflow run`, `gh run rerun`
-och `gh api …/dispatches`, och `wrangler` med `deploy`, `versions deploy`, `rollback`, `triggers deploy`,
+och `gh api …/dispatches` – utom apparnas `release.yml`/`release-debug.yml` och android-ui:s `publish.yml`,
+som tråden startar när Mats bett om release (Mats 2026-12-07) –, och `wrangler` med `deploy`, `versions deploy`, `rollback`, `triggers deploy`,
 `pages deploy`, `secret put/delete/bulk`, en radering eller `--remote`. Hooken läser igenom `cd`,
 `env`/`time`/`timeout`/`sudo`, `npx`/`npm exec`, `bash -c` och `npm run <skript>`. Läsning, `--dry-run`
 och `--local` frågar inte. Ett kommando i en variabel eller i en egen skriptfil syns inte: hooken är ett
