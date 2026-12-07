@@ -31,6 +31,24 @@ test('workflow som startas frågar, läsning av workflows frågar inte', () => {
   assert.equal(bedom('gh api repos/Kodhast/Dagboken/actions/runs'), null);
 });
 
+test('release och publicering frågar inte, andra workflows och VeckansMats skarpa release gör det', () => {
+  for (const k of [
+    'gh api -X POST repos/Kodhast/Dagboken/actions/workflows/release.yml/dispatches -f ref=master',
+    'gh api -X POST /repos/Kodhast/ReseApoteket/actions/workflows/release.yml/dispatches -f ref=master',
+    'gh -R Kodhast/fonder workflow run release-debug.yml',
+    'gh api -X POST repos/Kodhast/android-ui/actions/workflows/publish.yml/dispatches -f ref=main',
+  ]) assert.equal(bedom(k), null, k);
+  assert.equal(bedom('gh workflow run release.yml', '/home/user/Dagboken'), null);
+  for (const k of [
+    'gh api -X POST repos/Kodhast/VeckansMat/actions/workflows/release.yml/dispatches -f ref=main',
+    'gh api -X POST repos/Kodhast/Dagboken/actions/workflows/backup.yml/dispatches -f ref=master',
+    'gh api -X POST repos/Kodhast/Dagboken/actions/workflows/12345/dispatches -f ref=master',
+    'gh -R Kodhast/android-ui workflow run release.yml',
+  ]) assert.ok(bedom(k), k);
+  assert.ok(bedom('gh workflow run release.yml', '/home/user/VeckansMat'));
+  assert.ok(bedom('gh workflow run release.yml', '/home/user/claude-android'));
+});
+
 test('wrangler mot driften frågar, i alla former', () => {
   for (const k of [
     'npx wrangler deploy',
@@ -72,7 +90,7 @@ test('omslag, skal, flaggor med värde och relativa sökvägar läses igenom', (
     'npx wrangler -c wrangler.jsonc deploy',
     'npx wrangler triggers deploy',
     'npx wrangler pages project delete x',
-    'gh -R Kodhast/Dagboken workflow run release.yml',
+    'gh -R Kodhast/Dagboken workflow run rules.yml',
     'gh run rerun 123',
     'cd /home/user/Dagboken/tools/db && node import.mjs --in x.json',
     '/usr/bin/node tools/db/import.mjs --in x.json',

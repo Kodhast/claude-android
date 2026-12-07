@@ -41,17 +41,22 @@ Agenten `android:granskare` kontrollerar höjningen (skill `android:implement-is
 - **Publicering:** release-workflowen skapar taggen `vX.Y.Z` själv och publicerar en GitHub
   Release med changelog och APK. Två triggers: push av tagg, eller `workflow_dispatch` på
   `master`.
-- **Ett fallerat jobb:** läs loggen (`get_job_logs`, eller agenten `android:ci-doktor`), fixa
-  grundorsaken och kör om bara det som föll (`rerun_failed_jobs`) – aldrig hela releasen, och
-  aldrig en omkörning för att se om det var en slump.
+- **Ett fallerat jobb:** läs loggen (`gh api repos/<owner>/<repo>/actions/jobs/<id>/logs`, eller
+  agenten `android:ci-doktor`), fixa grundorsaken och kör om bara det som föll
+  (`gh api -X POST repos/<owner>/<repo>/actions/runs/<id>/rerun-failed-jobs`) – aldrig hela
+  releasen, och aldrig en omkörning för att se om det var en slump.
 - **Taggar pushas aldrig från en agentsession** – nätverkspolicyn blockerar `refs/tags/*`
   (HTTP 403). Använd dispatch-vägen. Branch-pushar påverkas inte.
-- **Verktyg:** GitHub MCP (`mcp__github__*`); ingen `gh`.
+- **Verktyg:** `gh api` (REST) i molntrådarna – GitHub MCP och `gh`-porslin som `gh pr`/`gh release`
+  finns inte där. Finns `mcp__github__*` i sessionen går de lika bra.
+- **Rättigheter (Mats 2026-12-07):** när Mats bett om releasen startar tråden den själv.
+  Pluginens skrivvakt frågar inte för `release.yml`/`release-debug.yml` i apparna och `publish.yml`
+  i android-ui; rules, backup, omkörningar och VeckansMats skarpa release frågar i tråden.
 
 ## Steg 1 – Version och senaste tagg
 
 Läs `versionCode` och `versionName` i versionsfilen på `origin/master`. Senaste tagg:
-`mcp__github__list_tags` / `mcp__github__get_latest_release`. Commits sedan dess:
+`gh api repos/<owner>/<repo>/releases/latest --jq .tag_name` (eller `…/tags?per_page=5`). Commits sedan dess:
 `git log <tagg>..origin/master --oneline --no-merges`.
 
 - **Versionen är högre än taggen** → det är den som släpps. Kontrollera att den allvarligaste
@@ -76,16 +81,16 @@ Läs `versionCode` och `versionName` i versionsfilen på `origin/master`. Senast
 
 När CI är grönt på `master`:
 ```
-mcp__github__actions_run_trigger
-  owner: <owner>, repo: <repo>
-  workflow_id: <release-workflow>, ref: master
-  inputs: <se android-projekt → Release>
+gh api -X POST repos/<owner>/<repo>/actions/workflows/<release-workflow>/dispatches \
+  -f ref=master -f 'inputs[<namn>]=<värde>'     # inputs: se android-projekt → Release
 ```
 Versionen anges utan `v`; booleska inputs som strängar (`"true"`). Workflowen vägrar om
 taggen redan finns, så en upprepad dispatch skriver aldrig över en publicerad Release.
 
-Följ körningen: `actions_list` → `actions_get` → vid fel `get_job_logs` (`failed_only`) eller
-agenten `android:ci-doktor` → `get_release_by_tag` för `v<version>`.
+Följ körningen: `gh api 'repos/<owner>/<repo>/actions/workflows/<release-workflow>/runs?per_page=1'`
+→ `…/actions/runs/<id>/jobs` → vid fel jobbets logg eller agenten `android:ci-doktor` →
+`gh api repos/<owner>/<repo>/releases/tags/v<version>`. Vänta med en påminnelse (`send_later`),
+inte en sömnslinga.
 
 **Manuell reserv:** från användarens egen dator `git tag v<version> && git push origin v<version>` –
 samma workflow. Erbjud bara om dispatch-vägen inte fungerar.
