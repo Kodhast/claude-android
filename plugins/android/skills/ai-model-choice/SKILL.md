@@ -1,6 +1,6 @@
 ---
 name: ai-model-choice
-description: "Modellval för Claude i alla Mats projekt (Android-repona, android-ui, Husjakt, VeckansMat) – modellen väljs per tråd och uppgift, lagom modell och effort per tråd och steg (Haiku för enkla saker, Sonnet för mekaniskt arbete, Opus 5.5 för design, mockup och större flyttar, Fable 5.2 bara när Mats själv ber om det, som konsultuppdrag och aldrig samordning, med Medium/High effort; veckotaket: koordinator Opus 5.5, rutinjobb Sonnet 5.5), och vilken modell som helst får skapa en PR. Ladda när arbete planeras, när modell eller effort väljs för sessionen, en agent eller ett issues Agent · modell · effort, och före en dyr uppgift (stor refaktorering, flera agenter, lång session). Trigger-ord: modell, modellval, effort, Opus, Fable, Sonnet, Haiku, /model, dyrt, kostnad, tokens, Agent · modell · effort."
+description: "Modellval och effort för Claude i alla Mats projekt – för sessionen, varje agent och ett issues Agent · modell · effort, och när Fable får användas. Enda källan för modellregeln. Ladda när arbete planeras, när modell eller effort väljs, och före en dyr uppgift (stor refaktorering, flera agenter, lång session). Trigger-ord: modell, effort, Opus, Fable, Sonnet, Haiku, /model, kostnad, tokens."
 ---
 
 # Modellval för Claude (läge november 2026)

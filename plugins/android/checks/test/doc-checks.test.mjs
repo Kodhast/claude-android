@@ -40,3 +40,10 @@ test('kommandot ger exit 1 med felen och exit 0 när repot är rent', () => {
   assert.equal(r.status, 1);
   assert.match(r.stderr, /länken saknas\.md pekar på något som inte finns/);
 });
+
+test('storleksgränserna varnar men fäller inte än (#117)', () => {
+  const big = repo({ '.claude/README.md': readme, '.claude/skills/ci-budget/SKILL.md': 'x', 'CLAUDE.md': 'rad\n'.repeat(121) });
+  const r = spawnSync('node', [CLI, big], { encoding: 'utf8' });
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /Varningar i .*\n  CLAUDE\.md: 121 rader/);
+});

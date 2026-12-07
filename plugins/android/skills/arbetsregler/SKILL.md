@@ -1,6 +1,6 @@
 ---
 name: arbetsregler
-description: "Mats gemensamma arbetsregler för alla projekt (Android-repona, android-ui, Husjakt, VeckansMat) – när en plan i ett issue och hans ok krävs före kod, när en tråd mergar själv, instabila tester, ärliga svar, modell efter jobbet, tider i svensk tid, tokentak, byte till ny tråd, agenter, direktlänkar till sidan Mats ska göra något på och att pausa när GitHub krånglar. Ladda innan arbete påbörjas eller planeras, innan en PR skapas eller mergas, och när det är oklart om något kräver ett ok. Trigger-ord: fråga, bekräfta, driva igenom, en PR i taget, svenska, tid, klockslag, UTC, tokentak, pausa, ny tråd, lång tråd, överlämning, kontext, agenter, parallellt, plan, issue, godkänd, plan-godkänd, kör, ok, liten ändring, merga, PR, får jag, vänta på ok, ärliga svar, modell, agent, instabilt test, flaky, omkörning, rött CI, länk, instruktion, Cloudflare, inställning, GitHub krånglar, queued, fastnar, API-fel, nätverksfel, rate limit, GitHub nere, statuskoll."
+description: "Mats gemensamma arbetsregler för alla projekt: när en plan och hans ok krävs före kod, när en tråd mergar själv, instabila tester, ärliga svar, tider i svensk tid, tokentak, ny tråd, agenter, direktlänkar och att pausa när GitHub krånglar. Ladda innan arbete påbörjas eller planeras, innan en PR skapas eller mergas, och när det är oklart om något kräver ett ok. Trigger-ord: kör, plan-godkänd, liten ändring, får jag, flaky, UTC, överlämning, GitHub nere, rate limit."
 ---
 
 # Gemensamma arbetsregler (alla Mats projekt)
