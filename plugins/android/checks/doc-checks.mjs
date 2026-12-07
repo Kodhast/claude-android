@@ -8,7 +8,6 @@
 //   - ingen skillbeskrivning är över Claude Codes tak på 1 536 tecken, och summan per repo skrivs
 //     ut (check-skill-descriptions.mjs, #73);
 //   - storleksgränserna för CLAUDE.md, SKILL.md och skillbeskrivningar (check-sizes.mjs, #117).
-//     Än så länge varningar, som inte fäller; de blir fel när alla repon följer gränserna.
 //
 //   node <claude-android>/plugins/android/checks/doc-checks.mjs [repo]   # exit 1 vid fel
 
@@ -28,12 +27,8 @@ export function docChecks(root) {
     problems.push(...checkCiTable(root).map((p) => `${SKILL}: ${p}`));
   }
   problems.push(...checkDescriptions(root));
+  problems.push(...checkSizes(root));
   return problems;
-}
-
-/** Varningar som inte fäller än (#117). */
-export function docWarnings(root) {
-  return checkSizes(root);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -41,8 +36,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const problems = docChecks(root);
   const { count, chars } = total(path.join(root, '.claude/skills'));
   console.log(`Skillbeskrivningar i ${path.basename(root)}: ${count} skills, ${chars} tecken`);
-  const warnings = docWarnings(root);
-  if (warnings.length) console.log(`Varningar i ${path.basename(root)} (fäller inte än, #117):\n  ${warnings.join('\n  ')}`);
   if (problems.length) {
     console.error(`Dokumentkontrollen i ${path.basename(root)}:\n  ${problems.join('\n  ')}`);
     process.exit(1);
