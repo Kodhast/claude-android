@@ -13,7 +13,7 @@ mot leverantörernas sidor samma dag.
 |---|---|---|---|---|---|---|
 | ReseApoteket | publik | Firestore + Auth | Firebase `reseapoteket` | Firestore | rules och backup i Actions | Android |
 | Dagboken | publik | Firestore + Auth | Firebase `dagboken-711d2` | Firestore | rules och backup i Actions | Dagboken |
-| fonder | publik | Room lokalt, Drive-backup, Auth | Firebase `dagboken-711d2` (eget projekt planerat, fonder#225) | på telefonen + Drive | APK i Actions | Android |
+| fonder | publik | Firestore + Auth (namngiven databas `fonder`, fonder#341; Room bara som cache) | Firebase `dagboken-711d2` | Firestore | rules och backup i Actions | Android |
 | Husjakt | **privat** | Worker, D1, R2, Pages, 1 cron-uttryck | Cloudflare | D1 + R2 | Actions → `wrangler` | Webb |
 | VeckansMat | publik | Worker med statiska filer | Cloudflare | – | `release.yml` → `wrangler` | Webb |
 | android-ui | publik | Maven-paket | GitHub Packages | – | `publish.yml` | Android |
@@ -28,7 +28,7 @@ Alla publika repon har secret scanning, push protection och regeln *Restrictions
 | Konto | Plan | Vad som ligger där | Konsol |
 |---|---|---|---|
 | GitHub-organisationen `Kodhast` (ägare: `ParTee71`) | Free (inte kontrollerat mot kontot) | alla repon, Actions, Packages. Flyttade från `ParTee71` 2026-11-15; gamla adresser leder vidare | [github.com/Kodhast](https://github.com/Kodhast) |
-| Firebase / Google Cloud | Spark (gratis) | ett projekt per app: `reseapoteket`, `dagboken-711d2` (Dagboken och tills vidare fonder) | [console.firebase.google.com](https://console.firebase.google.com/) |
+| Firebase / Google Cloud | Spark (gratis) | `reseapoteket` och det delade `dagboken-711d2` (Kodhäst), där varje ny app får en egen namngiven databas (fonder#341) | [console.firebase.google.com](https://console.firebase.google.com/) |
 | Cloudflare | Workers Free | Husjakt och VeckansMat | [dash.cloudflare.com](https://dash.cloudflare.com/) |
 | Claude | – | projekten och molnmiljöerna | [claude.ai/code](https://claude.ai/code) |
 
