@@ -28,6 +28,8 @@ Skillsen anropas som `android:<namn>`.
 | `accessibility-compose` | TalkBack, tryckytor, stor text, färg och diagram. |
 | `android-gradle-logic` | Versionskatalog, delad byggkonfiguration, convention plugins, `android-ui` från GitHub Packages. |
 | `firebase-auth` | Google-inloggning med Credential Manager + Firebase Auth. |
+| `firestore-data-layer` | Datalagret i Firestore på det delade biblioteket [Kodhast/db](https://github.com/Kodhast/db): namngiven databas per app, `EntityCollection`/`DocCodec`, offline först, spärren och listgränsen, `schemaVersion`, rules och kontraktstesterna. Repots samlingar och databas: `android-projekt` → **Databasen**. |
+| `db-access` | Databasen från sessionen med `kodhast-db` och appens `db.config.json`: läsa, rätta en post, återställa veckobackupen. Frågor om data går till agenten `db-inspektor`. |
 | `mockup` | Mockup före ny GUI. |
 | `ux-granskning` | Designkritik och UX-texter för en skärm eller webbvy, mockup eller skärmdump. Efter Anthropics `design-critique` och `ux-copy`. Gäller också webbapparna. |
 | `designregler` | Kompositionsreglerna D-1–D-10 för Android och webb: luft som grupperar, en primär handling per vy, en fokuspunkt, hierarki, få val, förval, huvudhandlingen vid tummen – med källor (Material 3, Gestalt, Hick, Nielsen, Refactoring UI). Enda källan – mockup och granskning hänvisar hit. |
@@ -77,9 +79,13 @@ Agenterna anropas som `android:<namn>`. De är generella och läser det repospec
 | `granskare` | Före varje PR (`arbetsflode` → Granska i rundor): diffen mot de fem reglerna och mockup-regeln, rapport i en tabell. Sessionens modell. | `CLAUDE.md` och `android-projekt` → **Granskning** |
 | `ci-doktor` | Vid rött CI: loggar, skärmdumpsdiffar och CPD-rapporter, föreslår fix utan att pusha. Sonnet. | `ci-budget` → **Felklasser** |
 | `testskrivare` | Tester på tre eller fler nivåer, fixturer. Sonnet. | `testing-strategy` → **För testskrivaren** |
+| `db-inspektor` | Frågor om faktisk data i appens Firestore med `kodhast-db`, bara läsning, så att innehållet stannar i agenten. Haiku. | `android-projekt` → **Databasen** |
 
-Agenter som är för olika mellan repona (`arkitekt`, `byggare`, `db-inspektor`) stannar i repots
-`.claude/agents/`.
+Agenter som är för olika mellan repona (`arkitekt`, `byggare`) stannar i repots `.claude/agents/`.
+
+ReseApoteket och Dagboken har ännu egna kopior av `firestore-data-layer`, `db-access` och `<app>-db-inspektor`
+med egna `tools/db/*.mjs`; de ersätts av pluginens när repot går över till Kodhast/db i ett eget issue (fonder#341
+punkt 11). Fonder använder pluginens.
 
 ## Dokumentkontroller
 
