@@ -26,7 +26,7 @@ når huvudsessionen. Huvudsessionen kör själv bara det agenten inte får: skri
 - Skrivningar tar `<namn>_RW` (Cloud Datastore User) om den finns – den ska bara ligga i miljön när användaren
   uttryckligen bett om en rättning.
 - Nätverk till `firestore.googleapis.com`, `oauth2.googleapis.com` och `registry.npmjs.org`.
-- `node_modules` i verktygskatalogen (`npm ci`; repot säger om något behövs utöver det).
+- `node_modules` i verktygskatalogen: repots installationsrad i **Databasen**, annars `npm ci`.
 
 **Saknas nyckeln:** säg att användaren lägger in den under miljöns inställningar (miljömenyn i sessionens
 titelrad → Edit → miljövariabler) och startar en ny session. **Be aldrig om nyckeln i chatten.**

@@ -30,7 +30,7 @@ Kontrollera bara **om** nyckeln är satt – skriv aldrig ut värdet:
 ```
 Saknas den: svara att användaren lägger in den under miljöns inställningar i Claude-appen (miljömenyn i
 sessionens titelrad → Edit → miljövariabler) och startar en ny session. Be aldrig om nyckeln i chatten. Saknas
-`node_modules` i katalogen: kör `npm ci` där.
+`node_modules` i katalogen: kör installationsraden ur repots **Databasen** ordagrant, annars `npm ci` där.
 
 ## Integritet
 
