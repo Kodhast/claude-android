@@ -52,6 +52,10 @@ Agenten `android:granskare` kontrollerar höjningen (skill `android:implement-is
 - **Rättigheter (Mats 2026-12-07):** när Mats bett om releasen startar tråden den själv.
   Pluginens skrivvakt frågar inte för `release.yml`/`release-debug.yml` i apparna och `publish.yml`
   i android-ui; rules, backup, omkörningar och VeckansMats skarpa release frågar i tråden.
+- **Ett ok per begäran (Mats 2026-12-20):** ber Mats om release av flera appar är det ett ok för
+  alla; tråden frågar högst en gång, aldrig per app. Plattformen räknar bara Mats eget meddelande
+  som ok – i tråden, eller bifogat av samordnaren. Samordnaren som skickar en release till en tråd
+  bifogar därför Mats meddelande; utan det måste tråden fråga.
 
 ## Steg 1 – Version och senaste tagg
 
