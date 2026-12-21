@@ -104,13 +104,13 @@ När GitHub självt inte svarar eller inte kör, försöker tråden inte igen. D
 Varje tråd, session och agent kör den modell jobbet kräver – lagom kraftig, aldrig kraftigare.
 Tabellen och hur en tråds modell väljs står i skill `ai-model-choice`. Agenter har en egen `model` i frontmattern, aldrig
 `inherit`: annars granskar en granskare på Fable bara för att tråden råkar gå på Fable.
-Granskare kör Opus 5.5. Detsamma gäller de inbyggda agenttyperna (`Explore`, `Plan`,
+Granskare kör Opus 5.6. Detsamma gäller de inbyggda agenttyperna (`Explore`, `Plan`,
 `general-purpose`), som saknar egen modell: ange `model` när de startas (skill
 `ai-model-choice` → Agenter).
 
-Veckotaket (Mats 2026-12-04): koordinatorn kör Opus 5.5; trådar för rutinjobb, uppslag, mätningar,
-städning av issues och små mekaniska ändringar startar på Sonnet 5.5; kod, design och planer på
-Opus 5.5; Fable 5.2 bara när Mats själv ber om det (`ai-model-choice` → Regeln).
+Veckotaket (Mats 2026-12-04): koordinatorn kör Opus 5.6; trådar för rutinjobb, uppslag, mätningar,
+städning av issues och små mekaniska ändringar startar på Sonnet 5.6; kod, design och planer på
+Opus 5.6; Fable 5.2 bara när Mats själv ber om det (`ai-model-choice` → Regeln).
 
 ## Tider i svensk tid (Mats 2026-11-10)
 
