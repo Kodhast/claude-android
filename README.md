@@ -137,7 +137,15 @@ och `--local` frågar inte. Ett kommando i en variabel eller i en egen skriptfil
 skyddsnät, regeln "skriv bara när någon bett om just den ändringen" i repons CLAUDE.md gäller fortfarande.
 Husjakts egen vakt gäller bredvid.
 
-Varje besked från hookarna (en regel 4-träff, en Stop-blockering per repo, ett ktlint-brott, en push-spärr eller hämtningsvarning, en skrivvaktsfråga,
+`hooks/fable-vakt.mjs` (Mats 2026-12-22) spärrar genomförande på Fable, i alla repon och utan undantag:
+`Edit`, `Write` och `NotebookEdit` på en fil i ett git-repo, `git commit`, `git push` och merge eller filskrivning via `gh` och
+GitHub-verktygen.
+Tråden ska skriva in planen i issuet och få en ny tråd startad på modellen som passar (skill
+`ai-model-choice`). Läsning, provkörningar, issues och filer utanför repona går bra. Hooken läser `model`
+i sin indata (Claude Code 2.1.345 eller senare; saknas fältet släpps anropet igenom), och i en agent är
+det agentens modell. En fil som ändras med `sed` i Bash syns först vid commit.
+
+Varje besked från hookarna (en regel 4-träff, en Stop-blockering per repo, ett ktlint-brott, en push-spärr eller hämtningsvarning, en skrivvaktsfråga, en Fable-spärr,
 en påminnelse, ett fynd i självkontrollen eller självkontrollens ok-rad) skriver en rad till
 beskedloggen: tid, hook, regel och repo, tabbseparerade. Filinnehåll och kod skrivs aldrig, och en
 logg som inte går att skriva stoppar aldrig hooken. Var loggen ligger: `$CLAUDE_HOOKS_LOG` om den är

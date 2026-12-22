@@ -37,6 +37,11 @@ Actions-minuterna i de privata repona) – de lättas inte av något här.
   allt till merge. Fråga bara det som är viktigt: ett val som ändrar målet, något som inte går att
   ångra (skarp data, release, radering, något som skickas utanför projektet) eller en motsägelse i
   det han bett om. Ett val som går att ändra i efterhand görs och redovisas.
+- **Gör det som begärts, inget mer** (2026-12-22): minsta ändringen som löser uppgiften helt. Annat
+  som borde göras listas sist i svaret eller PR:en och lämnas orört. Gissa inte på en oklarhet som
+  ändrar resultatet: slå upp den, eller säg vilken tolkning du valde. Skäl: Sonnet 5.6 gör ibland
+  ändringar ingen bett om, och gissar oftare när den uppmanas att driva på utan frågor, som i
+  punkten ovan (Anthropics promptguide för Sonnet 5.6, som också säger att regeln hjälper mindre i kod).
 - **En PR i taget per repo.** Nästa öppnas först när den förra är mergad, kontrollerat via GitHub
   (`pull_request_read`), inte antaget. Gäller också trådar som arbetar parallellt i samma repo.
 - **Svar till Mats på svenska**, korta. Kod och identifierare följer repots språkregel.

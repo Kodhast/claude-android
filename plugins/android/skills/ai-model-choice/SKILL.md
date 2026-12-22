@@ -5,8 +5,8 @@ description: "Modellval och effort för Claude i alla Mats projekt – för sess
 
 # Modellval för Claude (läge december 2026)
 
-Enda källan för modellvalet. Repons CLAUDE.md har regeln i korthet och länkar hit; skills och
-agenter som anger modell (issuets **Agent · modell · effort**, agenternas `model`) följer tabellen.
+Enda källan för modellvalet, lika för alla repon: ett repo har inga egna modellregler, bara en länk
+hit och sina agenters `model` och `effort`. Skills och agenter som anger modell (issuets **Agent · modell · effort**, agenternas `model`) följer tabellen.
 
 ## Regeln
 
@@ -30,16 +30,21 @@ agenter som anger modell (issuets **Agent · modell · effort**, agenternas `mod
 - **Fable 5.2** (`claude-fable-5-2`) **används bara när Mats själv ber om det** (Mats 2026-12-04):
   ingen tråd, agent eller koordinator väljer Fable på eget initiativ, inte heller för uppgifter
   som annars motiverar den (arkitektur- eller datamodelldesign, knepiga integrationer som Health
-  Connect, långa agentuppgifter, buggar Opus 5.6 redan misslyckats med). Tycker en tråd att
-  Fable skulle behövas föreslår den det i en mening och väntar på hans ok.
+  Connect, långa agentuppgifter, buggar Opus 5.6 redan misslyckats med). Har Opus 5.6 kört fast på
+  medium är nästa steg **Opus 5.6 på high**, inte Fable (Effort nedan). Tycker en tråd efter det
+  att Fable skulle behövas föreslår den det i en mening och väntar på hans ok.
 - **Fable 5.1 används inte längre.** Fable 5.2 är billigare per token, snabbare och starkare.
-- **Planera med Fable, genomför med Opus** när det går.
+- **Fable analyserar, en annan modell genomför** (Mats 2026-12-22, alla repon, inga undantag): har
+  Fable gjort en analys eller plan fortsätter genomförandet aldrig på Fable. Fable-tråden skriver in
+  resultatet i issuet med modell och effort för genomförandet, och en **ny tråd** startas på den
+  modellen: i en projekttråd ber den koordinatorn, annars startar Mats en ny session. Hooken
+  `fable-vakt` spärrar på Fable ändringar av filer i ett repo, `git commit`, `git push` och merge.
 - **Fable koordinerar aldrig** (Mats 2026-12-03, alla projekt): Fable 5.2 tar bara
   konsultuppdrag – en analys eller en svår uppgift med tydligt slut – och lämnar sedan tillbaka.
   Koordinatorn, en tråd som driver ett issue till merge, samordning mellan trådar, att skriva in
   ok, beställa trådar, bevaka PR:er och merga går alltid på Opus 5.6 (eller billigare). Behövs
-  Fable mitt i ett genomförande: starta en agent med `model: fable` för just den delen, eller en
-  egen kort tråd, och fortsätt själv på Opus. En tråd som märker att den går på Fable utan att
+  Fable mitt i ett genomförande och Mats sagt ja: starta en agent med `model: fable` för analysen av
+  just den delen, eller en egen kort tråd, och skriv koden själv på Opus. En tråd som märker att den går på Fable utan att
   uppdraget är ett konsultuppdrag säger det till Mats och föreslår byte till Opus.
 
 | Uppgift | Modell |
@@ -47,10 +52,21 @@ agenter som anger modell (issuets **Agent · modell · effort**, agenternas `mod
 | Enkla saker: uppslag och läsning (loggar, data, sökningar), enkla rättelser av text eller dokument | Haiku (`claude-haiku-5-5`) |
 | Mekaniskt arbete: versionshöjningar, byte till ny biblioteksversion, små rättelser, releaser, en fil, en komponent enligt mönstret, ett test | Sonnet (`claude-sonnet-5-6`) |
 | Design, mockup, nya komponenter, större flyttar, flera lager, datamodell, migrering, granskning | Opus 5.6 |
-| Konsultuppdrag som Mats själv bett om: svår analys, svår arkitektur, knepiga integrationer, buggar Opus inte klarat – aldrig samordning | Fable 5.2 · medium/high |
+| Konsultuppdrag som Mats själv bett om: svår analys, svår arkitektur, knepiga integrationer, buggar Opus 5.6 inte klarat på high – aldrig samordning | Fable 5.2 · medium/high |
 
-**Effort** följer samma tanke: låg eller standard för mekaniskt arbete, medium eller high bara när
-uppgiften kräver tänkande. Räcker Sonnet med standard, välj inte högre.
+**Effort** – medium är standard för både Opus 5.6 och Sonnet 5.6. En nivå ger inte lika mycket
+tänkande som i 5.5, så ett gammalt val av high följer inte med av sig självt.
+
+| Effort | När |
+|---|---|
+| low | Sonnet, när arbetet är rent mekaniskt och ett kommando eller CI avgör om det blev rätt. Modellen kontrollerar sig själv mindre på low |
+| medium | Allt annat, också kod, planer och granskning på Opus |
+| high | Data som inte får tappas (datamodell, codec, migrering, rules), eller när medium gått fel två gånger |
+| xhigh, max | Används inte utan att Mats bett om det |
+
+Skäl (Anthropics egna mätningar, december 2026, inte prövat i Mats repon): Opus 5.6 fick 56 % på
+medium och 57,6 % på xhigh i FrontierCode 2.0. Sonnet 5.6 fick 47 % för $0,59 per uppgift på medium
+och 42 % för $0,48 på low.
 
 **Agenter** anger alltid en egen `model` efter jobbet, aldrig `inherit` (Mats 2026-11-10: en
 granskare ska köra lämplig modell för jobbet, precis som en tråd). Granskare: `opus`.
@@ -97,8 +113,9 @@ fortsatte samordna på Fable och en flytt i sex repon på Sonnet som missade en 
   vilken effort som används. I ett issue står det i **Agent · modell · effort**.
 - **Medium** (Claude Codes standard) eller **High** effort. Undvik **Max**: kostnaden per uppgift
   kan bli ungefär dubbla Fable 5.1:s.
-- Fable 5.2 på High motsvarade ungefär Opus 5.5 på Max i kod, till ungefär halva kostnaden per
-  uppgift – jämför med Opus på Max, inte på standard. Mot Opus 5.6 är det inte jämfört.
+- **Opus 5.6 går före Fable 5.2 i kod**, till halva priset per token: FrontierCode 2.0 57,6 % mot
+  50,2 % och Terminal-Bench 4.1 73,0 % mot 68,0 % (Anthropics egna mätningar, december 2026, inte
+  prövat i Mats repon).
 - **Inget fast mode** ($16/$80) om inte farten verkligen spelar roll.
 - Mats har Max-planen och riskerar veckotaket (se Regeln): Fable bara på hans begäran, och då
   på planering eller svåra problem; genomförandet lämnas tillbaka till Opus 5.6.
@@ -107,6 +124,8 @@ fortsatte samordna på Fable och en flytt i sex repon på Sonnet som missade en 
 
 | Modell | In / ut | Cacheläsning |
 |---|---|---|
+| Haiku 5.5 (prompt upp till 100 000 tokens) | $0,10 / $0,50 | – |
+| Sonnet 5.6 | $2 / $10 | – |
 | Opus 5.6 | $4 / $20 | $0,20 |
 | Fable 5.2 | $8 / $40 | $0,20 |
 | Fable 5.2 fast mode | $16 / $80 | – |
