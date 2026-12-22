@@ -5,8 +5,8 @@ description: "Modellval och effort för Claude i alla Mats projekt – för sess
 
 # Modellval för Claude (läge december 2026)
 
-Enda källan för modellvalet. Repons CLAUDE.md har regeln i korthet och länkar hit; skills och
-agenter som anger modell (issuets **Agent · modell · effort**, agenternas `model`) följer tabellen.
+Enda källan för modellvalet, lika för alla repon: ett repo har inga egna modellregler, bara en länk
+hit och sina agenters `model` och `effort`. Skills och agenter som anger modell (issuets **Agent · modell · effort**, agenternas `model`) följer tabellen.
 
 ## Regeln
 
@@ -34,12 +34,17 @@ agenter som anger modell (issuets **Agent · modell · effort**, agenternas `mod
   medium är nästa steg **Opus 5.6 på high**, inte Fable (Effort nedan). Tycker en tråd efter det
   att Fable skulle behövas föreslår den det i en mening och väntar på hans ok.
 - **Fable 5.1 används inte längre.** Fable 5.2 är billigare per token, snabbare och starkare.
+- **Fable analyserar, en annan modell genomför** (Mats 2026-12-22, alla repon, inga undantag): har
+  Fable gjort en analys eller plan fortsätter genomförandet aldrig på Fable. Fable-tråden skriver in
+  resultatet i issuet med modell och effort för genomförandet, och en **ny tråd** startas på den
+  modellen: i en projekttråd ber den koordinatorn, annars startar Mats en ny session. Hooken
+  `fable-vakt` spärrar på Fable ändringar av filer i ett repo, `git commit`, `git push` och merge.
 - **Fable koordinerar aldrig** (Mats 2026-12-03, alla projekt): Fable 5.2 tar bara
   konsultuppdrag – en analys eller en svår uppgift med tydligt slut – och lämnar sedan tillbaka.
   Koordinatorn, en tråd som driver ett issue till merge, samordning mellan trådar, att skriva in
   ok, beställa trådar, bevaka PR:er och merga går alltid på Opus 5.6 (eller billigare). Behövs
-  Fable mitt i ett genomförande: starta en agent med `model: fable` för just den delen, eller en
-  egen kort tråd, och fortsätt själv på Opus. En tråd som märker att den går på Fable utan att
+  Fable mitt i ett genomförande och Mats sagt ja: starta en agent med `model: fable` för analysen av
+  just den delen, eller en egen kort tråd, och skriv koden själv på Opus. En tråd som märker att den går på Fable utan att
   uppdraget är ett konsultuppdrag säger det till Mats och föreslår byte till Opus.
 
 | Uppgift | Modell |
